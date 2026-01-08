@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AD Tickets — Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylesheet.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar">
+    <a class="brand" href="index.html"><span class="dot"></span><span>AD Tickets</span></a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="bookings.html">Bookings</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="bookings.html">Bookings</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1 id="ticketsHeading">Tickets</h1>
+    <p>Pick your ticket type + quantity. Then you’ll go straight to the booking form.</p>
+  </section>
+
+  <div class="details-wrap" style="margin-top:14px;">
+    <section class="card">
+      <h3>Your selection</h3>
+
+      <div class="form-row">
+        <div>
+          <label for="ticketType">Ticket type</label>
+          <select id="ticketType" name="ticketType">
+            <option value="standard">Standard</option>
+            <option value="vip">VIP</option>
+            <option value="student">Student</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ticketQty">Quantity</label>
+          <select id="ticketQty" name="ticketQty">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;" class="notice">
+        Total: <strong id="totalPrice">AED 0</strong>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="pill" href="events.html">← Back</a>
+
+        <!-- this is the important part: it goes straight to bookings -->
+        <button class="btn btn-primary" id="goToBooking" type="button">Continue</button>
+      </div>
+
+      <p class="meta" style="margin-top:12px;">
+        yes it’s a demo booking flow. no payment.
+      </p>
+    </section>
+
+    <aside class="card">
+      <h3>Quick note</h3>
+      <p class="meta">
+        Standard = base price, VIP = higher, Student = discount. 
+      </p>
+      <div class="notice">
+        Your selection will carry over to the booking form automatically.
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Ticket selection is front-end only.</div>
+  </footer>
+</main>
+
+<script src="java.js"></script>
+
+<!-- tiny extra script just for the redirect -->
+<script>
+  // ok so we just send the selected ticket stuff to bookings.html using URL params.
+  // not fancy, just works.
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("goToBooking");
+    if(!btn) return;
+
+    btn.addEventListener("click", () => {
+      const url = new URL(window.location.href);
+      const eventId = url.searchParams.get("id") || "e1"; // fallback if user came here directly
+
+      const type = document.getElementById("ticketType").value;
+      const qty  = document.getElementById("ticketQty").value;
+
+      window.location.href = `bookings.html?id=${encodeURIComponent(eventId)}&type=${encodeURIComponent(type)}&qty=${encodeURIComponent(qty)}`;
+    });
+  });
+</script>
+</body>
+</html>

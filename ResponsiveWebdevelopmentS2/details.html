@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AD Tickets — Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylesheet.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar">
+    <a class="brand" href="index.html"><span class="dot"></span><span>AD Tickets</span></a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="bookings.html">Bookings</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="bookings.html">Bookings</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1 id="eventTitle">Event title</h1>
+    <p id="eventMeta" class="meta">date • time • location</p>
+
+    <div class="hero-row">
+      <span class="pill">Category: <strong id="eventTag">Tag</strong></span>
+      <span class="pill">Price: <strong id="eventPrice">AED</strong></span>
+      <a class="btn btn-primary" id="toTickets" href="tickets.html">Book tickets</a>
+    </div>
+  </section>
+
+  <h2 class="section-title">About this event</h2>
+
+  <div class="details-wrap">
+    <section class="card">
+      <h3>What you’ll get</h3>
+      <p class="meta">
+        all events added into this assignment are events i worked at flex :)
+      </p>
+
+      <div class="kv">
+        <div class="box">
+          <strong>Simple booking</strong>
+          <p class="meta">Select ticket type + quantity, then confirm.</p>
+        </div>
+        <div class="box">
+          <strong>Apple pay 
+          </strong>
+          <p class="meta">Apple pay users get discount from munaf.</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="card">
+      <h3>Quick info</h3>
+      <p class="meta">Please Read.</p>
+      <div class="notice">
+        Note: Mr ali if your reading this i submitted the assignment ahahaha.
+      </div>
+      <div style="margin-top:12px;">
+        <a class="pill" href="events.html">← Back to events</a>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="footer">
+    <div>Made for a responsive web development assessment for Mr Ali.</div>
+  </footer>
+</main>
+
+<script src="java.js"></script>
+</body>
+</html>

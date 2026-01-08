@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AD Tickets — Bookings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="stylesheet.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="navbar">
+    <a class="brand" href="index.html"><span class="dot"></span><span>AD Tickets</span></a>
+
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="events.html">Events</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="bookings.html">Bookings</a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="bookings.html">Bookings</a>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Your bookings</h1>
+    <p>Confirm your booking below. Saved bookings show under the form.</p>
+    <div class="notice" id="newBookingToast" style="display:none; margin-top:12px;">
+      Booking confirmed ✅ (stored in localStorage)
+    </div>
+  </section>
+
+  <h2 class="section-title">Book a ticket</h2>
+  <section class="card">
+    <form id="bookingForm">
+      <!-- hidden event values (filled by JS) -->
+      <input type="hidden" id="eventId" name="eventId" value="e1" />
+      <input type="hidden" id="eventName" name="eventName" value="Manar: Public Art Night" />
+
+      <div class="form-row">
+        <div>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Munaf Mohammed" />
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="name@email.com" />
+        </div>
+      </div>
+
+      <div class="form-row" style="margin-top:10px;">
+        <div>
+          <label for="ticketType">Ticket type</label>
+          <select id="ticketType" name="ticketType">
+            <option value="standard">Standard</option>
+            <option value="vip">VIP</option>
+            <option value="student">Student</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="ticketQty">Quantity</label>
+          <select id="ticketQty" name="ticketQty">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" type="submit">Confirm booking</button>
+        <a class="btn btn-ghost" href="events.html">Back to events</a>
+      </div>
+
+      <p class="meta" style="margin-top:10px;">
+        this is front-end only. i’m not building a payment gateway for an assignment lol.
+      </p>
+    </form>
+  </section>
+
+  <h2 class="section-title">Saved bookings</h2>
+  <section class="grid" id="bookingsList">
+    <!-- filled by JS -->
+  </section>
+
+  <footer class="footer">
+    <div>Tip: If you want to reset, clear browser storage.</div>
+  </footer>
+</main>
+
+<script src="java.js"></script>
+
+<!-- extra script: read URL params and autofill the form -->
+<script>
+  // read ticket selection from the URL (id, type, qty) then autofill the form.
+  document.addEventListener("DOMContentLoaded", () => {
+    const url = new URL(window.location.href);
+
+    const id = url.searchParams.get("id");
+    const type = url.searchParams.get("type");
+    const qty = url.searchParams.get("qty");
+
+    // if user came from tickets.html, we should have these.
+    if (type) document.getElementById("ticketType").value = type;
+    if (qty) document.getElementById("ticketQty").value = qty;
+
+    // event name + id are handled in java.js by the EVENTS list anyway,
+    // but we still keep this here so it doesn't break if someone edits stuff.
+    if (id) document.getElementById("eventId").value = id;
+  });
+</script>
+</body>
+</html>
